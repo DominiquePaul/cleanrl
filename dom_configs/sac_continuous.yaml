@@ -1,0 +1,36 @@
+defaults:
+  - _self_
+
+# Experiment configuration
+exp:
+  name: "sac_continuous"
+  seed: 1
+  torch_deterministic: true
+  cuda: true
+
+# Logging & tracking
+logging:
+  track: true
+  wandb_project_name: "doms-rl-sandbox"
+  wandb_entity: dominique-paul
+  capture_video: false
+
+# Environment configuration
+env:
+  id: "Hopper-v4"
+  num_envs: 1
+
+# Algorithm configuration
+algo:
+  total_timesteps: 1000000
+  buffer_size: 1000000
+  gamma: 0.99
+  tau: 0.005
+  batch_size: 256
+  learning_starts: 5000
+  policy_lr: 3.0e-4
+  q_lr: 1.0e-3
+  policy_frequency: 2
+  target_network_frequency: 1
+  alpha: 0.2
+  autotune: true
